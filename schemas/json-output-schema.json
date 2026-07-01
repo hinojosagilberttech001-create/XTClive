@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:xplus:output:json:2026",
+  "title": "X+ JSON Output Envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "data",
+    "metadata",
+    "status",
+    "messages"
+  ],
+  "properties": {
+    "data": {},
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "generatedAt",
+        "schemaVersion",
+        "provenance"
+      ],
+      "properties": {
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "schemaVersion": {
+          "const": "urn:xplus:output:json:2026"
+        },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source",
+            "commitSha",
+            "pqcSignature",
+            "cbomRef"
+          ],
+          "properties": {
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "commitSha": {
+              "type": "string",
+              "pattern": "^(?:[0-9a-f]{7,40}|unknown-[0-9]{8})$"
+            },
+            "pqcSignature": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cbomRef": {
+              "type": "string",
+              "pattern": "^urn:xplus:cbom:[0-9a-fA-F-]{36}$"
+            }
+          }
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "success",
+        "warning",
+        "error"
+      ]
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
